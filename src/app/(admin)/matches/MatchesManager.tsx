@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Field, Input, Select } from "@/components/ui/Field";
 import { useConfirm } from "@/components/ui/useConfirm";
+import { DelayMatchButton } from "@/components/DelayMatchButton";
 import type { Match, Team, Season } from "@/lib/types";
 
 function toLocalInput(iso: string): string {
@@ -156,6 +157,9 @@ export function MatchesManager({
                   <Link href={`/matches/${m.m_id}`}>
                     <Button size="sm" variant="secondary">Points</Button>
                   </Link>
+                  {new Date(m.m_timestamp) > new Date() && (
+                    <DelayMatchButton mId={m.m_id} />
+                  )}
                   <Button size="sm" variant="ghost" onClick={() => openEdit(m)}>
                     Edit
                   </Button>

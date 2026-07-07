@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHeader, StatCard, Card, Badge } from "@/components/ui/Surfaces";
+import { DelayMatchButton } from "@/components/DelayMatchButton";
 import {
   getSeasons,
   getTeams,
@@ -56,41 +57,45 @@ export default async function DashboardPage({
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
         <Card className="lg:col-span-2 p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display font-semibold text-text-primary">
-              Recent matches
-            </h2>
-            <Link href="/matches" className="text-xs text-pitch hover:underline">
+            <div>
+              <h2 className="font-display font-semibold text-text-primary">
+                Upcoming matches
+              </h2>
+              <p className="text-xs text-text-secondary mt-0.5">
+                Running behind schedule? Push a start time back without opening full edit.
+              </p>
+            </div>
+            <Link href="/matches" className="text-xs text-pitch hover:underline shrink-0">
               Manage matches →
             </Link>
           </div>
-          {recentMatches.length === 0 ? (
+          {upcomingMatches.length === 0 ? (
             <p className="text-sm text-text-secondary py-6 text-center">
-              No matches yet. Add one from the Matches page.
+              No upcoming matches scheduled.
             </p>
           ) : (
             <div className="flex flex-col divide-y divide-border-subtle">
-              {recentMatches.map((m) => (
-                <Link
+              {upcomingMatches.map((m) => (
+                <div
                   key={m.m_id}
-                  href={`/matches/${m.m_id}`}
-                  className="flex items-center justify-between py-3 hover:bg-elevated -mx-2 px-2 rounded-lg transition-colors"
+                  className="flex items-center justify-between gap-3 py-3"
                 >
-                  <div>
-                    <p className="text-sm font-medium text-text-primary scorenum">
-                      {m.team_a} <span className="text-text-muted">vs</span>{" "}
-                      {m.team_b}
+                  <Link
+                    href={`/matches/${m.m_id}`}
+                    className="min-w-0 hover:opacity-80 transition-opacity"
+                  >
+                    <p className="text-sm font-medium text-text-primary scorenum truncate">
+                      {m.team_a} <span className="text-text-muted">vs</span> {m.team_b}
                     </p>
                     <p className="text-xs text-text-muted mt-0.5">
                       {new Date(m.m_timestamp).toLocaleString()}
                     </p>
-                  </div>
-                  <Badge color={new Date(m.m_timestamp) < new Date() ? "neutral" : "gold"}>
-                    {new Date(m.m_timestamp) < new Date() ? "played" : "upcoming"}
-                  </Badge>
-                </Link>
+                  </Link>
+                  <DelayMatchButton mId={m.m_id} />
+                </div>
               ))}
             </div>
           )}
@@ -122,6 +127,45 @@ export default async function DashboardPage({
           </Link>
         </Card>
       </div>
+
+      <Card className="p-5">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-display font-semibold text-text-primary">
+            Recent matches
+          </h2>
+          <Link href="/matches" className="text-xs text-pitch hover:underline">
+            Manage matches →
+          </Link>
+        </div>
+        {recentMatches.length === 0 ? (
+          <p className="text-sm text-text-secondary py-6 text-center">
+            No matches yet. Add one from the Matches page.
+          </p>
+        ) : (
+          <div className="flex flex-col divide-y divide-border-subtle">
+            {recentMatches.map((m) => (
+              <Link
+                key={m.m_id}
+                href={`/matches/${m.m_id}`}
+                className="flex items-center justify-between py-3 hover:bg-elevated -mx-2 px-2 rounded-lg transition-colors"
+              >
+                <div>
+                  <p className="text-sm font-medium text-text-primary scorenum">
+                    {m.team_a} <span className="text-text-muted">vs</span>{" "}
+                    {m.team_b}
+                  </p>
+                  <p className="text-xs text-text-muted mt-0.5">
+                    {new Date(m.m_timestamp).toLocaleString()}
+                  </p>
+                </div>
+                <Badge color={new Date(m.m_timestamp) < new Date() ? "neutral" : "gold"}>
+                  {new Date(m.m_timestamp) < new Date() ? "played" : "upcoming"}
+                </Badge>
+              </Link>
+            ))}
+          </div>
+        )}
+      </Card>
     </div>
   );
 }
