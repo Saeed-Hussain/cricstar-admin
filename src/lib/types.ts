@@ -162,6 +162,14 @@ export interface ChallengeClaim {
   claimed_at: string;
 }
 
+export interface Announcement {
+  announcement_id: string;
+  title: string;
+  body: string;
+  data: Record<string, unknown> | null;
+  created_at: string;
+}
+
 // Minimal Supabase `Database` generic — kept loose since this project
 // uses hand-maintained types rather than generated ones.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

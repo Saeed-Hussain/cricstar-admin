@@ -11,6 +11,7 @@ import type {
   LeagueMember,
   User,
   BoosterType,
+  Announcement,
 } from "./types";
 
 // ---------- Seasons ----------
@@ -218,4 +219,15 @@ export async function getLeaderboard(
 
   rows.sort((a, b) => b.total_points - a.total_points);
   return rows;
+}
+
+// ---------- Announcements (push notifications) ----------
+
+export async function getAnnouncements(): Promise<Announcement[]> {
+  const { data, error } = await supabaseAdmin
+    .from("announcements")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
 }

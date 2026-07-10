@@ -11,6 +11,7 @@ const manage = [
   { href: "/players", label: "Players", icon: "●" },
   { href: "/matches", label: "Matches", icon: "◫" },
   { href: "/boosters", label: "Boosters", icon: "✦" },
+  { href: "/notifications", label: "Notifications", icon: "🔔" },
 ];
 
 const view = [
